@@ -74,6 +74,8 @@ Item {
     appendConfigured(command, "remoteClipboardsPollInterval", "remote-clipboards-poll-interval")
     appendConfigured(command, "syncServerPort", "sync-server-port")
     appendConfigured(command, "themeColorPath", "theme-color-path")
+    appendConfigured(command, "trayEnable", "tray-enable")
+    appendConfigured(command, "trayStartHidden", "tray-start-hidden")
     return command
   }
 

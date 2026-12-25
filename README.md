@@ -57,6 +57,8 @@ All settings except `id` are optional.
 | `remoteClipboardsPollInterval` | Omaclip default | `--remote-clipboards-poll-interval` |
 | `syncServerPort` | Omaclip default | `--sync-server-port` |
 | `themeColorPath` | Omaclip default | `--theme-color-path` |
+| `trayEnable` | Omaclip default (`false`) | `--tray-enable`: show a tray icon and hide the window on close |
+| `trayStartHidden` | Omaclip default (`false`) | `--tray-start-hidden`: start hidden when the tray is enabled |
 | `scratchpad` | `scratchpad` | Hyprland special workspace name |
 | `pasteDelayMs` | `200` | Delay before invoking Omarchy's universal paste behavior |
 | `pasteOnCopy` | `true` | Paste the selected entry after closing the workspace |
@@ -66,6 +68,22 @@ The plugin owns `--copy-hook=omarchy-shell omaclip copied`; overriding it would 
 Set `pasteOnCopy` to `false` to close the workspace after selecting an entry without pasting it. The selected entry remains available on the clipboard.
 
 When automatic pasting is enabled, the plugin uses the same Hyprland key-state dispatches as Omarchy's `Super+V`: `Shift+Insert` for terminal-tagged windows and `Ctrl+V` for other applications.
+
+### System tray
+
+With [Omaclip v0.11.0](https://github.com/rhemvi/omaclip/releases/tag/v0.11.0) or newer, set `trayEnable` to `true` to keep Omaclip running when you close its window. To start hidden too, use:
+
+```json
+{
+  "id": "omaclip.scratchpad",
+  "trayEnable": true,
+  "trayStartHidden": true
+}
+```
+
+When starting hidden, use **Show** in the tray menu first. The plugin moves the window to the scratchpad once it appears. `Super+S` toggles the workspace, not a window hidden by Omaclip.
+
+On older versions, omit both settings so the plugin sends neither flag.
 
 ### Network interface selection
 
